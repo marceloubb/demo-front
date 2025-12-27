@@ -1,0 +1,51 @@
+<!-- TÍTULO DINÁMICO -->
+<h2>
+  {{ productoEditandoId ? 'Editar producto' : 'Crear producto' }}
+</h2>
+
+<!-- FORMULARIO -->
+<form [formGroup]="formulario" (ngSubmit)="crearProducto()">
+
+  <div>
+    <label>Nombre</label><br>
+    <input type="text" formControlName="nombre">
+  </div>
+
+  <div>
+    <label>Precio</label><br>
+    <input type="number" formControlName="precio">
+  </div>
+
+  <div>
+    <label>Stock</label><br>
+    <input type="number" formControlName="stock">
+  </div>
+
+  <!-- BOTONES -->
+  <button type="submit">
+    {{ productoEditandoId ? 'Actualizar' : 'Guardar' }}
+  </button>
+
+  <!-- SOLO APARECE CUANDO EDITAS -->
+  <button
+    type="button"
+    *ngIf="productoEditandoId"
+    (click)="resetFormulario()">
+    Cancelar
+  </button>
+
+</form>
+
+<hr>
+
+<!-- LISTA DE PRODUCTOS -->
+<h2>Productos</h2>
+
+<ul>
+  <li *ngFor="let p of productos">
+    {{ p.nombre }} - ${{ p.precio }} (stock: {{ p.stock }})
+    <button (click)="editarProducto(p)">Editar</button>
+    <button (click)="eliminarProducto(p.id)">Eliminar</button>
+  </li>
+</ul>
+
